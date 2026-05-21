@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-05-21T00:21:31.410939",
+  "security_score": 5,
+  "powered_by": "Grae-X Labs",
+  "risk_assessment": {
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "time_to_fix_hours": 13,
+    "cves_found": 4
+  },
+  "summary": {
+    "total_vulnerabilities": 5,
+    "critical": 2,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "vulnerabilities": [
+    {
+      "id": "SQL-13",
+      "name": "SQL Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "location": "app.py:13",
+      "description": "String concatenation in SQL query allows injection attacks",
+      "line": "conn.execute(\"CREATE TABLE IF NOT EXISTS users (id INTEGER, username TEXT, password TEXT)\")",
+      "fix": "cursor.execute('SELECT * FROM users WHERE username=?', (username,))"
+    },
+    {
+      "id": "CMD-39",
+      "name": "Command Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.0,
+      "location": "app.py:39",
+      "description": "User input passed to shell without sanitization",
+      "line": "result = subprocess.check_output(f\"ping -c 1 {host}\", shell=True)",
+      "fix": "subprocess.run(['ping', '-c', '1', host])"
+    },
+    {
+      "id": "SEC-24",
+      "name": "Hardcoded Credentials",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "location": "app.py:24",
+      "description": "Plaintext credentials in source code",
+      "line": "password = request.json.get('password')",
+      "fix": "Use environment variables: password = os.getenv('DB_PASSWORD')"
+    },
+    {
+      "id": "DEBUG-60",
+      "name": "Debug Mode Enabled",
+      "severity": "MEDIUM",
+      "cvss": 5.0,
+      "location": "app.py:60",
+      "description": "Debug mode enabled which can expose sensitive information",
+      "line": "app.run(debug=True, host='0.0.0.0', port=5000)",
+      "fix": "Set debug=False in production"
+    },
+    {
+      "id": "EXPOSE-55",
+      "name": "Exposed Secret Key",
+      "severity": "HIGH",
+      "cvss": 7.0,
+      "location": "app.py:55",
+      "description": "Sensitive keys exposed in code",
+      "line": "\"secret_key\": \"hardcoded-secret-key-123\",",
+      "fix": "Move to environment variables or secrets manager"
+    }
+  ],
+  "ai_insights": "\ud83d\udea8 CRITICAL SECURITY ALERTS\n========================================\n\n\ud83d\udccc SQL Injection (CVSS 9.8)\n   Risk: CRITICAL\n   Location: app.py:13\n   Fix: cursor.execute('SELECT * FROM users WHERE username=?', (username,))\n\n\ud83d\udccc Command Injection (CVSS 9.0)\n   Risk: CRITICAL\n   Location: app.py:39\n   Fix: subprocess.run(['ping', '-c', '1', host])\n\n\ud83d\udccc Hardcoded Credentials (CVSS 7.5)\n   Risk: HIGH\n   Location: app.py:24\n   Fix: Use environment variables: password = os.getenv('DB_PASSWORD')\n\n\ud83d\udccc Debug Mode Enabled (CVSS 5.0)\n   Risk: MEDIUM\n   Location: app.py:60\n   Fix: Set debug=False in production\n\n\ud83d\udccc Exposed Secret Key (CVSS 7.0)\n   Risk: HIGH\n   Location: app.py:55\n   Fix: Move to environment variables or secrets manager\n\n\ud83c\udfaf PRIORITY ACTIONS:\n1. Fix CRITICAL vulnerabilities immediately\n2. Review and rotate exposed secrets\n3. Disable debug mode in production\n4. Implement input validation and parameterized queries\n"
+}

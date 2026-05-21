@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-05-21T00:19:58.850895",
+  "scanner": "SentinelFlow Advanced",
+  "powered_by": "Grae-X Labs",
+  "security_score": 100,
+  "risk_assessment": {
+    "risk_score": 0,
+    "risk_level": "MODERATE",
+    "time_to_fix_hours": 0,
+    "cves_found": 0
+  },
+  "summary": {
+    "total_vulnerabilities": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "vulnerabilities": [],
+  "ai_insights": "AI analysis available with GROQ_API_KEY",
+  "remediation_priority": [],
+  "compliance_checks": {
+    "OWASP_Top_10": "Failed",
+    "CWE_25": "Failed",
+    "SANS_25": "Failed"
+  }
+}

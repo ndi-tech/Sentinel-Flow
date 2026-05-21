@@ -1,0 +1,87 @@
+name: SentinelFlow Security Scan
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    # Run daily at 2 AM
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install flask requests
+    
+    - name: Run SentinelFlow Security Scan
+      run: |
+        python sentinelflow_complete.py
+      continue-on-error: false
+    
+    - name: Upload scan report
+      uses: actions/upload-artifact@v3
+      with:
+        name: security-report
+        path: dashboard/graex_report.json
+    
+    - name: Send Slack notification on failure
+      if: failure()
+      uses: rtCamp/action-slack-notify@v2
+      env:
+        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+        SLACK_MESSAGE: '🚨 Security scan failed! Critical vulnerabilities found!'
+        SLACK_TITLE: 'SentinelFlow Alert'
+        SLACK_COLOR: '#ff0000'
+
+    - name: Create GitHub Issue on Critical Findings
+      if: success()
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const fs = require('fs');
+          try {
+            const report = JSON.parse(fs.readFileSync('dashboard/graex_report.json', 'utf8'));
+            if (report.risk_metrics.critical_count > 0) {
+              github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: '🚨 Critical Security Vulnerabilities Found',
+                body: `## SentinelFlow Security Alert
+                
+                **Security Score:** ${report.security_score}/100
+                **Critical Issues:** ${report.risk_metrics.critical_count}
+                **High Issues:** ${report.risk_metrics.high_count}
+                **Estimated Fix Time:** ${report.risk_metrics.estimated_fix_hours} hours
+                
+                ### Top Vulnerabilities:
+                ${report.vulnerabilities.slice(0, 3).map(v => 
+                  `- **${v.name}** (CVSS ${v.cvss}) - ${v.location}\n  Fix: ${v.fix}`
+                ).join('\n\n')}
+                
+                ### Full Report:
+                See attached artifact in this workflow run.
+                
+                ---
+                Powered by Grae-X Labs SentinelFlow
+                `,
+                labels: ['security', 'critical', 'automated-issue']
+              });
+            }
+          } catch(e) {
+            console.log('No report found or no critical issues');
+          }

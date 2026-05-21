@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-05-21T00:49:40.250706",
+  "security_score": 0,
+  "total_vulnerabilities": 6,
+  "critical_count": 4,
+  "high_count": 2,
+  "vulnerabilities": [
+    {
+      "name": "SQL Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "location": "app.py:13",
+      "description": "String concatenation in SQL query",
+      "fix": "Use parameterized queries: cursor.execute('SELECT * FROM users WHERE username=?', (username,))",
+      "timestamp": "2026-05-21T00:49:34.273533"
+    },
+    {
+      "name": "SQL Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "location": "app.py:14",
+      "description": "String concatenation in SQL query",
+      "fix": "Use parameterized queries: cursor.execute('SELECT * FROM users WHERE username=?', (username,))",
+      "timestamp": "2026-05-21T00:49:34.273570"
+    },
+    {
+      "name": "SQL Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "location": "app.py:15",
+      "description": "String concatenation in SQL query",
+      "fix": "Use parameterized queries: cursor.execute('SELECT * FROM users WHERE username=?', (username,))",
+      "timestamp": "2026-05-21T00:49:34.273580"
+    },
+    {
+      "name": "Hardcoded Password",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "location": "app.py:24",
+      "description": "Plaintext password in code",
+      "fix": "Use environment variables: password = os.getenv('DB_PASSWORD')",
+      "timestamp": "2026-05-21T00:49:34.273591"
+    },
+    {
+      "name": "Hardcoded Password",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "location": "app.py:28",
+      "description": "Plaintext password in code",
+      "fix": "Use environment variables: password = os.getenv('DB_PASSWORD')",
+      "timestamp": "2026-05-21T00:49:34.273598"
+    },
+    {
+      "name": "Command Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.0,
+      "location": "app.py:39",
+      "description": "Shell=True in subprocess",
+      "fix": "Use subprocess.run(['ping', '-c', '1', host])",
+      "timestamp": "2026-05-21T00:49:34.273610"
+    }
+  ],
+  "email_alert_sent": true
+}

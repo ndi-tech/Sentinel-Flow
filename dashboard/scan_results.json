@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-05-21T00:16:13.467334",
+  "security_score": 50,
+  "total_vulnerabilities": 2,
+  "critical_count": 2,
+  "high_count": 0,
+  "medium_count": 0,
+  "vulnerabilities": [
+    {
+      "id": "CVE-2024-SQL01",
+      "name": "SQL Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "location": "app.py:25-30",
+      "description": "String concatenation in SQL query allows injection attacks",
+      "fix": "cursor.execute('SELECT * FROM users WHERE username=?', (username,))"
+    },
+    {
+      "id": "CVE-2024-CMD02",
+      "name": "Command Injection",
+      "severity": "CRITICAL",
+      "cvss": 9.0,
+      "location": "app.py:35-37",
+      "description": "User input passed to shell without sanitization",
+      "fix": "subprocess.run(['ping', '-c', '1', host])"
+    }
+  ],
+  "ai_insights": "Run scan with GROQ_API_KEY for AI insights",
+  "ai_provider": "Groq (Free Tier - 14,400 requests/day)"
+}
